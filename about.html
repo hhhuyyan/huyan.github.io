@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于本站 | 宝可梦研究所 · PokéLab</title>
+<meta name="description" content="本站的制作说明、目录结构、技术要点与原创声明，作者：胡衍 U202615193。">
+<meta name="author" content="胡衍">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="images/favicon.svg" alt="" width="32" height="32">
+      <span>宝可梦研究所<small>PokéLab</small></span>
+    </a>
+    <nav class="nav" aria-label="全站导航">
+      <a href="index.html">首页</a>
+      <a href="regions.html">世代与地区</a>
+      <a href="pokedex.html">图鉴</a>
+      <a href="types.html">属性相克</a>
+      <a href="battle.html">对战入门</a>
+      <a href="breeding.html">孵蛋培育</a>
+      <a href="about.html" aria-current="page">关于本站</a>
+      <a class="nav__ext" href="https://www.pokemon.cn/play/pokedex/" target="_blank" rel="noopener noreferrer" title="站外链接：官方宝可梦图鉴，将在新标签页打开">官方图鉴<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="about-hero">
+        <img src="images/avatar.svg" alt="原创插画：训练家头像" width="240" height="240">
+        <div>
+          <p class="kicker">About This Site</p>
+          <h1 class="section-title" style="font-size:clamp(2rem,4.2vw,3rem)">关于本站</h1>
+          <p class="lead" style="margin-bottom:1rem">
+            这是我为《新生实践课》制作的网页作品，主题是宝可梦系列。
+            全站共 7 个页面，使用原生 HTML、CSS 与 JavaScript 手写完成，
+            没有使用任何前端框架或网站模板。
+          </p>
+          <div class="btn-row">
+            <span class="chip chip--plain">胡衍</span>
+            <span class="chip chip--plain">U202615193</span>
+            <span class="chip chip--plain">HTML / CSS / JS</span>
+            <span class="chip chip--plain">7 个页面</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Structure</p>
+        <h2 class="section-title">目录结构与相对路径</h2>
+        <p class="section-desc">
+          所有页面都放在同一层，样式、脚本、图片分别放在对应子目录里。
+          站内所有链接与资源引用一律使用相对路径，没有出现本机绝对路径或 file:// 形式。
+        </p>
+      </div>
+
+      <div class="grid grid-2" style="align-items:start">
+        <pre class="file-tree reveal"><span class="c">pokemon-site/</span>
+├── <span class="m">index.html</span>        主页（全站入口）
+├── <span class="m">regions.html</span>      世代与地区
+├── <span class="m">pokedex.html</span>      宝可梦图鉴
+├── <span class="m">types.html</span>        属性相克
+├── <span class="m">battle.html</span>       对战入门
+├── <span class="m">breeding.html</span>     孵蛋与培育
+├── <span class="m">about.html</span>        关于本站
+├── css/
+│   └── style.css     全站样式表
+├── js/
+│   ├── data.js       属性与相克数据
+│   └── main.js       交互脚本
+└── images/
+    ├── favicon.svg
+    ├── hero-ball.svg
+    ├── world-arc.svg
+    ├── avatar.svg
+    ├── egg.svg
+    └── grain.svg</pre>
+
+        <div>
+          <div class="card reveal" style="margin-bottom:1.4rem">
+            <span class="card__eyebrow">路径写法</span>
+            <h3>同层页面 / 子目录资源</h3>
+            <p style="font-family:Consolas,monospace;font-size:.86rem;line-height:2;color:var(--ink)">
+              href="index.html"<br>
+              href="css/style.css"<br>
+              src="images/hero-ball.svg"<br>
+              src="js/main.js"
+            </p>
+            <p style="margin-top:.8rem">
+              这样的写法在本地双击打开、在 GitHub Pages 上访问都能正常工作，
+              换到任何子路径（比如 <b>/仓库名/</b>）也不会失效。
+            </p>
+            <p style="margin-top:.8rem">
+              <b>唯一的例外是站外链接：</b>全站导航与页脚里的「官方图鉴」指向官方站点，
+              必须写完整网址（<code>https://…</code>），并附上
+              <code>target="_blank"</code> 与 <code>rel="noopener noreferrer"</code>，
+              让它在新的标签页打开。除此之外，站内没有任何绝对路径或 file:// 形式的引用。
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <span class="card__eyebrow">自检清单</span>
+            <h3>发布前确认过的事</h3>
+            <ul style="margin:0;color:var(--ink-soft);font-size:.92rem">
+              <li>七个页面之间可以互相跳转，没有死角</li>
+              <li>主页 <b>index.html</b> 提供了通往其余六个页面的入口</li>
+              <li>所有图片均为本地文件，不依赖任何外链图床</li>
+              <li>样式与脚本各只有一份，没有重复引用</li>
+              <li>页面在手机宽度（375px）下不会出现横向滚动</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--paper-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Technique</p>
+        <h2 class="section-title">几个技术要点</h2>
+        <p class="section-desc">这一页写给评阅的人：这里实现了什么，为什么这样做。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="card__eyebrow">01 · 布局</span>
+          <h3>Grid 与 Flex 配合</h3>
+          <p>
+            首页两栏大屏、图鉴三栏卡片、时间线两栏信息，全部用 CSS Grid 实现；
+            导航、标签、按钮组用 Flex 处理。三档断点（1024 / 860 / 640）覆盖了常见屏幕宽度。
+          </p>
+        </article>
+        <article class="card reveal">
+          <span class="card__eyebrow">02 · 图形</span>
+          <h3>全部插图都是手写 SVG</h3>
+          <p>
+            精灵球、地球线稿、头像、纸张颗粒，以及 18 个属性徽记，
+            都是用 SVG 路径绘制的原创图形。好处是任意缩放都不糊，文件也只有几 KB。
+          </p>
+        </article>
+        <article class="card reveal">
+          <span class="card__eyebrow">03 · 交互</span>
+          <h3>五处 JavaScript</h3>
+          <p>
+            图鉴按属性筛选、属性相克查询面板、五题随堂小测，以及孵蛋页的蛋群配对检查与孵化步数估算。
+            代码没有依赖任何库，并且都做了「没有 JS 也能看到主要内容」的兜底。
+          </p>
+        </article>
+        <article class="card reveal">
+          <span class="card__eyebrow">04 · 数据</span>
+          <h3>数据与视图分离</h3>
+          <p>
+            18 种属性和相克关系集中放在 <b>js/data.js</b> 中，
+            页面只负责渲染。想改成别的属性组合，只改一个文件就够了。
+          </p>
+        </article>
+        <article class="card reveal">
+          <span class="card__eyebrow">05 · 可读性</span>
+          <h3>对比度与字号</h3>
+          <p>
+            正文 16px、行高 1.75，正文颜色与背景的对比度满足无障碍阅读的基本要求；
+            导航当前页用 <b>aria-current</b> 标注，不只是靠颜色区分。
+          </p>
+        </article>
+        <article class="card reveal">
+          <span class="card__eyebrow">06 · 发布</span>
+          <h3>GitHub Pages</h3>
+          <p>
+            把这个文件夹的内容推送到仓库根目录，在 Settings → Pages 中选择分支即可发布。
+            由于全部是静态文件、全部使用相对路径，不需要任何额外配置。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <span class="card__eyebrow">Originality</span>
+          <h3>原创声明</h3>
+          <p>
+            本站没有使用任何现成的网页模板，也没有整站搬运他人作品。
+            版式、配色、卡片样式、时间线结构、图标与插画均为本人设计；
+            文字内容为查阅公开资料后自行撰写，不是图鉴原文的复制。
+          </p>
+          <p style="margin-top:.8rem">
+            站内不使用官方形象图片。图鉴卡片顶部的属性徽记是重新设计的几何图形，
+            仅用于表达「属性」这一概念。
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <span class="card__eyebrow">Disclaimer</span>
+          <h3>版权说明</h3>
+          <p>
+            「宝可梦」「Pokémon」及相关名称为任天堂、株式会社宝可梦等权利人的商标。
+            本站为非官方粉丝作品，仅用于课程学习与展示，不涉及任何商业用途。
+          </p>
+          <p style="margin-top:.8rem">
+            若权利人认为内容不妥，可联系作者删除。
+          </p>
+        </div>
+      </div>
+
+      <div class="note-box reveal" style="margin-top:1.6rem">
+        <b>资料参考：</b>站内关于世代时间线、属性相克、能力值与状态异常的说明，
+        整理自系列作品的公开说明书、官方图鉴与百科类资料，并经本人重新表述。
+        若与最新作品存在差异，请以官方资料为准。
+      </div>
+
+      <div class="card cta-card reveal" style="margin-top:2rem">
+        <div>
+          <p class="kicker">Thanks</p>
+          <h2 class="section-title" style="margin-bottom:.4rem">感谢阅读到这里</h2>
+          <p class="section-desc" style="margin:0">如果只来得及看一页，建议去看属性相克——那是最有意思的一页。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="types.html">去看看</a>
+          <a class="btn btn--ghost" href="index.html">回首页</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="images/favicon.svg" alt="" width="28" height="28">
+          宝可梦研究所
+        </div>
+        <p>一个关于宝可梦系列的科普小站：从 1996 年的一颗精灵球，到今天的九个世代。</p>
+        <p>本站为课程作业，属非官方粉丝站点，与任天堂、株式会社宝可梦无隶属关系。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="regions.html">世代与地区</a></li>
+          <li><a href="pokedex.html">图鉴</a></li>
+          <li><a href="types.html">属性相克</a></li>
+          <li><a href="battle.html">对战入门</a></li>
+          <li><a href="breeding.html">孵蛋培育</a></li>
+          <li><a href="about.html">关于本站</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>官方图鉴</h4>
+        <ul class="foot-links">
+          <li><a href="https://www.pokemon.cn/play/pokedex/" target="_blank" rel="noopener noreferrer">官方图鉴（简中）↗</a></li>
+          <li><a href="https://www.pokemon.com/us/pokedex/" target="_blank" rel="noopener noreferrer">Official Pokédex（EN）↗</a></li>
+          <li><a href="https://zukan.pokemon.co.jp/" target="_blank" rel="noopener noreferrer">ポケモンずかん（JP）↗</a></li>
+        </ul>
+        <p style="margin-top:.7rem;font-size:.78rem">以上为站外链接，将在新标签页打开。</p>
+      </div>
+      <div>
+        <h4>作业信息</h4>
+        <p>姓名：胡衍</p>
+        <p>学号：U202615193</p>
+        <p>技术：HTML / CSS / JavaScript</p>
+        <p>托管：GitHub Pages</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 <b>胡衍</b> · 新生实践课网页制作作业</span>
+      <span>全站插图为作者使用 SVG 手绘，文字内容为原创整理</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

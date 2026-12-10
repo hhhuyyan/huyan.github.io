@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对战入门 | 宝可梦研究所 · PokéLab</title>
+<meta name="description" content="能力值、性格、个体值与努力值、状态异常、队伍构成——把宝可梦对战拆成能懂的几步，附 5 道知识小测。">
+<meta name="author" content="胡衍">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="images/favicon.svg" alt="" width="32" height="32">
+      <span>宝可梦研究所<small>PokéLab</small></span>
+    </a>
+    <nav class="nav" aria-label="全站导航">
+      <a href="index.html">首页</a>
+      <a href="regions.html">世代与地区</a>
+      <a href="pokedex.html">图鉴</a>
+      <a href="types.html">属性相克</a>
+      <a href="battle.html" aria-current="page">对战入门</a>
+      <a href="breeding.html">孵蛋培育</a>
+      <a href="about.html">关于本站</a>
+      <a class="nav__ext" href="https://www.pokemon.cn/play/pokedex/" target="_blank" rel="noopener noreferrer" title="站外链接：官方宝可梦图鉴，将在新标签页打开">官方图鉴<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Battle Basics</p>
+        <h1 class="section-title" style="font-size:clamp(2rem,4.4vw,3.2rem)">看起来复杂，其实只有四件事</h1>
+        <p class="lead">
+          很多人对宝可梦对战的印象是「一堆看不懂的数值」。但拆开来看，
+          决定胜负的基本上只有四件事：<b>速度谁快</b>、<b>属性谁克谁</b>、<b>状态谁先崩</b>、<b>队伍谁更完整</b>。
+        </p>
+      </div>
+
+      <div class="split">
+        <figure class="figure-card reveal" style="margin:0">
+          <img src="images/hero-ball.svg" alt="原创插画：精灵球" width="480" height="480">
+          <figcaption>一支队伍由 6 只宝可梦组成，胜负往往在第 1 回合之前就决定了一半</figcaption>
+        </figure>
+
+        <div>
+          <h2 class="section-title" style="font-size:1.6rem">01 · 六项能力值</h2>
+          <p style="color:var(--ink-soft)">
+            每只宝可梦有六项基础能力，它们决定了这只宝可梦「能做什么」。
+            实际数值并不是直接取基础值，而是由基础值、等级、个体值、努力值和性格共同算出。
+          </p>
+
+          <div class="table-wrap reveal" style="margin-bottom:1.2rem">
+            <table>
+              <thead>
+                <tr><th>能力</th><th>作用</th><th>典型定位</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><b>HP</b></td><td>能承受多少伤害</td><td>耐久型、消耗型</td></tr>
+                <tr><td><b>攻击</b></td><td>物理招式的伤害</td><td>物理输出</td></tr>
+                <tr><td><b>防御</b></td><td>抵抗物理招式的伤害</td><td>物理盾牌</td></tr>
+                <tr><td><b>特攻</b></td><td>特殊招式的伤害</td><td>特殊输出</td></tr>
+                <tr><td><b>特防</b></td><td>抵抗特殊招式的伤害</td><td>特殊盾牌</td></tr>
+                <tr><td><b>速度</b></td><td>决定谁先出手</td><td>先手压制、速攻</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-box">
+            <b>速度为什么最重要：</b>在同一回合内，速度快的一方先行动。
+            如果一方能在对手出手前把它击倒，那么对手的攻击就等于不存在——这就是「速度线」的概念。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--paper-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Hidden Numbers</p>
+        <h2 class="section-title">02 · 决定强弱的三个隐藏数字</h2>
+        <p class="section-desc">同样的宝可梦、同样的等级，为什么别人那只更强？答案在这三个数字里。</p>
+      </div>
+
+      <ul class="feature-list" style="max-width:820px">
+        <li class="reveal">
+          <span class="feature-list__no">31</span>
+          <div>
+            <b>个体值（IV）：0 ～ 31</b>
+            每只宝可梦天生自带的六个数字，各 0 到 31，无法后天改变（新作可用道具提升上限）。
+            这就是同种宝可梦「天赋不同」的来源，也是孵蛋玩法的核心。
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="feature-list__no">510</span>
+          <div>
+            <b>努力值（EV）：总量 510，单项最多 252</b>
+            打赢宝可梦会获得努力值，每 4 点努力值换 1 点对应能力。
+            因为总量有限，你必须决定把这只宝可梦练成「快」还是「耐打」——这就是配点。
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="feature-list__no">×1.1</span>
+          <div>
+            <b>性格：一项 +10%，另一项 −10%</b>
+            二十五种性格，各自提升一项能力、降低另一项（也有不加不减的）。
+            性格选错，往往等于白白浪费了几十点能力值。
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Status</p>
+        <h2 class="section-title">03 · 状态异常：慢性死亡的五种方式</h2>
+        <p class="section-desc">
+          属性相克决定「一次打多少」，状态异常决定「还能撑几回合」。两者叠加才是对战的真实样貌。
+        </p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>状态</th><th>效果</th><th>常见用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>中毒</b></td><td>每回合损失最大 HP 的 1/8</td><td>消耗、逼迫对手换人</td></tr>
+            <tr><td><b>剧毒</b></td><td>每回合伤害递增（1/16、2/16……）</td><td>打耐久型宝可梦</td></tr>
+            <tr><td><b>麻痹</b></td><td>速度减半，且有 25% 几率无法行动</td><td>压制高速对手</td></tr>
+            <tr><td><b>灼伤</b></td><td>物理攻击减半，每回合损失 1/16</td><td>废掉物理输出</td></tr>
+            <tr><td><b>睡眠</b></td><td>1 ～ 3 回合无法行动</td><td>争取节奏、配合特性</td></tr>
+            <tr><td><b>冰冻</b></td><td>无法行动，每次尝试行动有几率解冻</td><td>极少主动使用，多靠运气</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:2rem">
+        <div class="card reveal">
+          <span class="card__eyebrow">Team Building</span>
+          <h3>04 · 队伍不是「六只最强的」</h3>
+          <p>
+            一支队伍需要互补：有人负责开路、有人负责收尾、有人专门处理打不过的属性。
+            只堆强力宝可梦，往往会因为同一个弱点被同一招全部打穿。
+          </p>
+        </div>
+        <div class="card reveal">
+          <span class="card__eyebrow">Switch</span>
+          <h3>05 · 换人本身就是一种战术</h3>
+          <p>
+            预判对手的招式，主动换上一只抗性的宝可梦，可以白白吃掉对方一个回合。
+            但换人本身也会消耗回合，所以「换不换」永远是一场心理博弈。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--paper-2);border-top:2px solid var(--ink)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Quiz · 5 Questions</p>
+        <h2 class="section-title">来做个随堂小测</h2>
+        <p class="section-desc">五道题，全部来自上面几页的内容。选完立刻能看到解析。</p>
+      </div>
+
+      <div class="quiz reveal" id="quiz">
+        <p class="quiz__q">
+          <span class="quiz__idx" id="quizIdx">Q1</span>
+          <span id="quizQ">正在加载题目……</span>
+        </p>
+        <div class="quiz__options" id="quizOptions"></div>
+        <p class="quiz__feedback" id="quizFeedback"></p>
+        <div class="quiz__bar">
+          <span class="quiz__score">得分 <b id="quizScore">0</b> / 5</span>
+          <button class="btn btn--sm" type="button" id="quizNext" disabled>下一题</button>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="note-box" style="margin-top:1.2rem">
+          当前浏览器禁用了 JavaScript，小测无法运行。可以直接去
+          <a href="types.html">属性相克页</a> 查看完整的相克数据。
+        </div>
+      </noscript>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card cta-card reveal">
+        <div>
+          <p class="kicker">Back to Basics</p>
+          <h2 class="section-title" style="margin-bottom:.4rem">还想再确认一遍？</h2>
+          <p class="section-desc" style="margin:0">属性相克页可以点选任意属性，查看它完整的三类关系。</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--ghost" href="types.html">回到属性相克</a>
+          <a class="btn" href="pokedex.html">去看图鉴</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="images/favicon.svg" alt="" width="28" height="28">
+          宝可梦研究所
+        </div>
+        <p>一个关于宝可梦系列的科普小站：从 1996 年的一颗精灵球，到今天的九个世代。</p>
+        <p>本站为课程作业，属非官方粉丝站点，与任天堂、株式会社宝可梦无隶属关系。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="regions.html">世代与地区</a></li>
+          <li><a href="pokedex.html">图鉴</a></li>
+          <li><a href="types.html">属性相克</a></li>
+          <li><a href="battle.html">对战入门</a></li>
+          <li><a href="breeding.html">孵蛋培育</a></li>
+          <li><a href="about.html">关于本站</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>官方图鉴</h4>
+        <ul class="foot-links">
+          <li><a href="https://www.pokemon.cn/play/pokedex/" target="_blank" rel="noopener noreferrer">官方图鉴（简中）↗</a></li>
+          <li><a href="https://www.pokemon.com/us/pokedex/" target="_blank" rel="noopener noreferrer">Official Pokédex（EN）↗</a></li>
+          <li><a href="https://zukan.pokemon.co.jp/" target="_blank" rel="noopener noreferrer">ポケモンずかん（JP）↗</a></li>
+        </ul>
+        <p style="margin-top:.7rem;font-size:.78rem">以上为站外链接，将在新标签页打开。</p>
+      </div>
+      <div>
+        <h4>作业信息</h4>
+        <p>姓名：胡衍</p>
+        <p>学号：U202615193</p>
+        <p>技术：HTML / CSS / JavaScript</p>
+        <p>托管：GitHub Pages</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 <b>胡衍</b> · 新生实践课网页制作作业</span>
+      <span>全站插图为作者使用 SVG 手绘，文字内容为原创整理</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

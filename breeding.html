@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>孵蛋与培育 | 宝可梦研究所 · PokéLab</title>
+<meta name="description" content="宝可梦孵蛋入门：蛋群与配对条件、孵化步数与加速方式、性格与个体值的遗传规则，附蛋群配对检查器与孵化步数估算器。">
+<meta name="author" content="胡衍">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="images/favicon.svg" alt="" width="32" height="32">
+      <span>宝可梦研究所<small>PokéLab</small></span>
+    </a>
+    <nav class="nav" aria-label="全站导航">
+      <a href="index.html">首页</a>
+      <a href="regions.html">世代与地区</a>
+      <a href="pokedex.html">图鉴</a>
+      <a href="types.html">属性相克</a>
+      <a href="battle.html">对战入门</a>
+      <a href="breeding.html" aria-current="page">孵蛋培育</a>
+      <a href="about.html">关于本站</a>
+      <a class="nav__ext" href="https://www.pokemon.cn/play/pokedex/" target="_blank" rel="noopener noreferrer" title="站外链接：官方宝可梦图鉴，将在新标签页打开">官方图鉴<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 开篇 -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="split split--rev">
+        <div>
+          <p class="kicker">Breeding · 蛋与培育</p>
+          <h1 class="section-title" style="font-size:clamp(2rem,4.4vw,3.2rem)">一枚蛋里<br>装着一整套随机数</h1>
+          <p class="lead">
+            生蛋本身并不难：把两只合适的宝可梦寄放在培育屋，走一走，蛋就来了。
+            真正花时间的是之后——把蛋带在队伍里一圈一圈地走，直到它孵化。
+            这一页只讲三件事：<b>谁能生</b>、<b>怎么孵</b>、<b>什么能遗传下去</b>。
+          </p>
+          <div class="btn-row">
+            <a class="btn" href="#hatch">算算要孵多少步</a>
+            <a class="btn btn--ghost" href="pokedex.html">回到图鉴</a>
+          </div>
+        </div>
+
+        <figure class="figure-card reveal" style="margin:0">
+          <img src="images/egg.svg" alt="原创插画：一枚带裂纹与花纹的宝可梦蛋" width="400" height="416">
+          <figcaption>蛋在孵化前没有任何信息：看不到性格，也看不到个体值</figcaption>
+        </figure>
+      </div>
+
+      <div class="stat-row reveal" style="margin-top:2.6rem">
+        <div class="stat">
+          <div class="stat__num">15<small>蛋群</small></div>
+          <div class="stat__label">决定谁和谁能生蛋</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">255<small>步</small></div>
+          <div class="stat__label">一个孵化周期</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">5–40<small>周期</small></div>
+          <div class="stat__label">从鲤鱼王到卡比兽</div>
+        </div>
+        <div class="stat">
+          <div class="stat__num">5<small>项</small></div>
+          <div class="stat__label">命运红线最多继承的个体值</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 生蛋条件 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Step 01 · 前提</p>
+        <h2 class="section-title">先凑齐三个条件</h2>
+        <p class="section-desc">
+          把两只宝可梦寄放在培育屋（寄放屋）之后，游戏每走一段路就会判定一次「要不要生蛋」。
+          判定只看三件事，和等级、亲密度、招式都没有关系。
+        </p>
+      </div>
+
+      <ul class="feature-list" style="max-width:860px">
+        <li class="reveal">
+          <span class="feature-list__no">01</span>
+          <div>
+            <b>属于同一个蛋群</b>
+            每只宝可梦都有一个或两个<strong>蛋群</strong>（Egg Group），两只之间至少有一个相同才可能生蛋。
+            蛋群和属性是两套完全独立的分类：皮卡丘（电）和伊布（一般）同属「陆上」组，可以生蛋；
+            皮卡丘和雷电球（电）却不行，因为后者是「矿物」组且没有性别。
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="feature-list__no">02</span>
+          <div>
+            <b>性别不同，一雄一雌</b>
+            同性不生蛋，这是很多人第一次寄放时白等半小时的原因。
+            还有一类宝可梦<strong>没有性别</strong>（小磁怪、霹雳电球等），它们无法与同类配对，
+            只能和百变怪生蛋。
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="feature-list__no">03</span>
+          <div>
+            <b>不属于「未发现」蛋群</b>
+            传说宝可梦、幻兽，以及大部分幼年宝可梦都被归入「未发现」组，这种蛋群永远生不出蛋。
+            想要第二只，只能靠交换或特殊活动。
+          </div>
+        </li>
+      </ul>
+
+      <div class="note-box" style="max-width:860px">
+        <b>百变怪是唯一的例外。</b>它自己单独构成「百变怪」蛋群，可以和任何非「未发现」组的宝可梦生蛋，
+        生出来的一律是<b>另一方的最初形态</b>。所以一只百变怪就能盘活整个孵蛋计划——
+        但两只百变怪放在一起是不会生蛋的。
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 蛋群表 + 配对检查器 -->
+  <section class="section" style="background:var(--paper-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Egg Groups</p>
+        <h2 class="section-title">十五个蛋群</h2>
+        <p class="section-desc">
+          蛋群的划分看的是「身体构造」而不是属性：鸟类、鱼类、矿物、不定形各有自己的组。
+          下表列出了全部十五个蛋群，以及本站图鉴里出现过的代表成员。
+        </p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>蛋群</th><th>本站图鉴中的代表</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>怪兽</b></td><td>妙蛙种子、小火龙、杰尼龟、卡比兽</td><td>体型较大的爬行类与兽类，多数御三家在这里</td></tr>
+            <tr><td><b>水中1</b></td><td>杰尼龟、迷你龙</td><td>两栖类与部分龙类，跨水陆的组</td></tr>
+            <tr><td><b>水中2</b></td><td>鲤鱼王</td><td>鱼类，孵化周期通常很短</td></tr>
+            <tr><td><b>水中3</b></td><td>玛瑙水母、海星星</td><td>水母、海星一类无脊椎动物</td></tr>
+            <tr><td><b>虫</b></td><td>绿毛虫、独角虫</td><td>虫类，成长快、周期短</td></tr>
+            <tr><td><b>飞行</b></td><td>波波、大比鸟</td><td>鸟类与蝙蝠</td></tr>
+            <tr><td><b>陆上</b></td><td>皮卡丘、伊布、六尾</td><td>成员最多的一组，猫狗鼠兔都在这里</td></tr>
+            <tr><td><b>妖精</b></td><td>皮卡丘、胖丁</td><td>外观可爱的组，常与「陆上」重叠</td></tr>
+            <tr><td><b>植物</b></td><td>妙蛙种子、走路草</td><td>种子与花草，和草属性不是一回事</td></tr>
+            <tr><td><b>人形</b></td><td>腕力、吸盘魔偶</td><td>直立行走的人形宝可梦</td></tr>
+            <tr><td><b>矿物</b></td><td>小磁怪、大岩蛇</td><td>无机物，多数没有性别</td></tr>
+            <tr><td><b>不定形</b></td><td>鬼斯、臭泥</td><td>没有固定形状，多为幽灵与污泥</td></tr>
+            <tr><td><b>龙</b></td><td>迷你龙、小火龙</td><td>龙与部分爬行类，周期普遍偏长</td></tr>
+            <tr><td><b>百变怪</b></td><td>百变怪</td><td>只有它自己，可与其它任何组配对</td></tr>
+            <tr><td><b>未发现</b></td><td>超梦、各世代幼年宝可梦</td><td>不能生蛋，只能靠交换或活动获得</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="calc reveal" id="pairTool" style="margin-top:2.2rem">
+        <div class="calc__head">
+          <p class="kicker">配对检查器</p>
+          <h3>这两只，能生蛋吗</h3>
+          <p>选两只宝可梦和它们的性别，下面会告诉你结果、原因，以及蛋里会孵出谁。</p>
+        </div>
+
+        <div class="calc__fields">
+          <label class="field">
+            <span>宝可梦 A</span>
+            <select id="pairA"></select>
+          </label>
+          <label class="field">
+            <span>A 的性别</span>
+            <select id="pairAGender">
+              <option value="m">♂ 雄性</option>
+              <option value="f">♀ 雌性</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>宝可梦 B</span>
+            <select id="pairB"></select>
+          </label>
+          <label class="field">
+            <span>B 的性别</span>
+            <select id="pairBGender">
+              <option value="m">♂ 雄性</option>
+              <option value="f">♀ 雌性</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="pair-result" id="pairResult" aria-live="polite"></div>
+      </div>
+
+      <noscript>
+        <div class="note-box" style="margin-top:1.2rem">
+          当前浏览器禁用了 JavaScript，配对检查器无法运行。
+          判断方法其实很简单：两只宝可梦性别不同、至少共有一个蛋群、且都不属于「未发现」组，就可以生蛋。
+        </div>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- 03 孵化步数 + 估算器 -->
+  <section class="section" id="hatch">
+    <div class="wrap">
+      <div class="split split--rev">
+        <div>
+          <div class="section-head" style="margin-bottom:1.6rem">
+            <p class="kicker">Step 02 · 孵化</p>
+            <h2 class="section-title">蛋不会自己孵</h2>
+            <p class="section-desc">
+              蛋是「携带品」而不是宝可梦：它占一个队伍位置，不能参战、不会升级、也不会中状态。
+              推进它的唯一办法就是走路——每走满一个<b>孵化周期</b>（约 255 步），蛋就离破壳近一点。
+            </p>
+          </div>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-list__no">×1</span>
+              <div>
+                <b>周期数由物种决定</b>
+                鲤鱼王只要 5 个周期，卡比兽、迷你龙这类则要 40 个。
+                也就是说同样是「孵一只」，快的几百步就够，慢的要走上万步。
+              </div>
+            </li>
+            <li>
+              <span class="feature-list__no">×2</span>
+              <div>
+                <b>火焰之躯能砍掉一半</b>
+                队伍里有「火焰之躯」或「熔岩铠甲」特性的宝可梦时，孵化所需步数减半。
+                这就是为什么孵蛋党的队伍里总跟着一只熔岩蜗牛或火神蛾。
+              </div>
+            </li>
+            <li>
+              <span class="feature-list__no">×3</span>
+              <div>
+                <b>一次可以带好几枚</b>
+                所有蛋会同时累计步数，队伍装满蛋一起走效率最高；
+                但要留出战力位置，通常带 5 枚蛋 + 1 只火焰之躯是最顺手的配置。
+              </div>
+            </li>
+            <li>
+              <span class="feature-list__no">×4</span>
+              <div>
+                <b>瞬移不算步数</b>
+                步数是「走」出来的：骑行、跑步、原地绕圈都算，
+                而飞翔、瞬间移动这类直接换地图的方式不推进孵化。
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="calc reveal" id="hatchTool">
+          <div class="calc__head">
+            <p class="kicker">估算器</p>
+            <h3>这枚蛋要走多少步</h3>
+            <p>选一只宝可梦，按 255 步一个周期折算成现实里的距离。</p>
+          </div>
+
+          <label class="field">
+            <span>宝可梦</span>
+            <select id="hatchMon"></select>
+          </label>
+
+          <label class="switch">
+            <input type="checkbox" id="hatchFlame">
+            <span>队伍中有「火焰之躯」或「熔岩铠甲」</span>
+          </label>
+
+          <div class="calc__out" id="hatchOut"></div>
+
+          <p class="calc__note">
+            按每个孵化周期 255 步、每步 0.75 米折算；散步速度取每分钟 100 步。
+            数值仅用于感受量级，不含动画与菜单操作的时间。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 遗传 -->
+  <section class="section" style="background:var(--paper-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Inheritance</p>
+        <h2 class="section-title">孵蛋真正在赌什么</h2>
+        <p class="section-desc">
+          一只孵出来的宝可梦身上，哪些东西是父母给的、哪些是掷骰子决定的？
+          这张表是孵蛋玩法的全部规则。
+        </p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>项目</th><th>怎么来的</th><th>关键道具 / 条件</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>物种</b></td>
+              <td>由母方（或与百变怪配对时非百变怪的一方）的<b>最初形态</b>决定</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><b>性格</b></td>
+              <td>默认从 25 种性格里随机；父母任一方携带不变之石可锁定该方性格</td>
+              <td>不变之石</td>
+            </tr>
+            <tr>
+              <td><b>个体值</b></td>
+              <td>出生时六项各自随机 0–31；携带命运红线时从父母共 12 项中随机继承 5 项</td>
+              <td>命运红线</td>
+            </tr>
+            <tr>
+              <td><b>蛋招式</b></td>
+              <td>部分招式只能靠孵蛋获得，父母学会后子代出生即自带</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><b>精灵球</b></td>
+              <td>同种父母时，子代继承母方的球种</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><b>特性</b></td>
+              <td>较高概率随母方，隐藏特性的概率更低</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><b>是否闪光</b></td>
+              <td>纯随机；父母的语言版本不同时概率提升，即「国际孵蛋法」</td>
+              <td>闪耀护符</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box" style="margin-top:1.4rem">
+        <b>一句话总结：</b>物种和球种看母方，性格靠不变之石，个体值靠命运红线，
+        招式靠父母「教」，闪光只能靠运气。孵蛋的乐趣就在这条流水线上——
+        你可以控制大部分变量，但永远控制不了最后那一项。
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 误区 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--center">
+        <p class="kicker">Misconceptions</p>
+        <h2 class="section-title">六个常见误会</h2>
+        <p class="section-desc">第一次孵蛋的人，几乎都会踩到其中至少两个。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card card--hover reveal">
+          <span class="card__eyebrow">01</span>
+          <h3>「等级越高，孵出来越强」</h3>
+          <p>
+            等级完全不参与遗传。百级的父母和刚抓来的一级宝可梦，孵出的蛋在起点上没有区别——
+            决定强弱的是个体值、性格这些「出生时就定好」的东西。
+          </p>
+        </article>
+
+        <article class="card card--hover reveal">
+          <span class="card__eyebrow">02</span>
+          <h3>「属性一样就能生」</h3>
+          <p>
+            看的是蛋群，不是属性。皮卡丘能和伊布生蛋（同为陆上组），
+            却不能和雷电球生蛋（矿物组且无性别）。
+          </p>
+        </article>
+
+        <article class="card card--hover reveal">
+          <span class="card__eyebrow">03</span>
+          <h3>「两只百变怪也能生」</h3>
+          <p>
+            不能。百变怪只能作为「万能配偶」与非百变怪的宝可梦配对，
+            自己和自己这一组不成立。
+          </p>
+        </article>
+
+        <article class="card card--hover reveal">
+          <span class="card__eyebrow">04</span>
+          <h3>「蛋不占队伍位置」</h3>
+          <p>
+            蛋占满一格。带 6 枚蛋虽然累计步数最快，但一旦遇到训练家就完全没有反击能力，
+            所以更常见的做法是留一只火焰之躯 + 5 枚蛋。
+          </p>
+        </article>
+
+        <article class="card card--hover reveal">
+          <span class="card__eyebrow">05</span>
+          <h3>「不孵到 6V 就不算成功」</h3>
+          <p>
+            通关队伍有个 3V 就已经明显好用，5V 对战足够。
+            为了最后一项个体值多走几千步，属于个人爱好，不是必需品。
+          </p>
+        </article>
+
+        <article class="card card--hover reveal">
+          <span class="card__eyebrow">06</span>
+          <h3>「传说宝可梦也能孵」</h3>
+          <p>
+            传说与幻兽属于「未发现」组，永远不生蛋。
+            想要第二只需要交换，或者等官方配信活动。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 站外导航：官方图鉴 -->
+  <section class="section" style="background:var(--paper-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Official Dex · 站外链接</p>
+        <h2 class="section-title">本站只收了十三个样本</h2>
+        <p class="section-desc">
+          图鉴编号已经排到一千开外，这里只挑了十三只做示例。
+          想看某只宝可梦的完整资料——蛋群、孵化周期、可学招式——请去官方图鉴查。
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <a class="ext-card reveal" href="https://www.pokemon.cn/play/pokedex/" target="_blank" rel="noopener noreferrer">
+          <span class="ext-card__tag">官方 · 简体中文</span>
+          <h3>宝可梦图鉴</h3>
+          <p>宝可梦中国官网的图鉴，支持按属性、特性、地区筛选，中文译名与本站一致。</p>
+          <span class="ext-card__go">pokemon.cn
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </a>
+
+        <a class="ext-card reveal" href="https://www.pokemon.com/us/pokedex/" target="_blank" rel="noopener noreferrer">
+          <span class="ext-card__tag">官方 · English</span>
+          <h3>Official Pokédex</h3>
+          <p>英文官方图鉴，按名字或编号检索，页面里带身高、体重与图鉴说明文字。</p>
+          <span class="ext-card__go">pokemon.com
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </a>
+
+        <a class="ext-card reveal" href="https://zukan.pokemon.co.jp/" target="_blank" rel="noopener noreferrer">
+          <span class="ext-card__tag">官方 · 日本語</span>
+          <h3>ポケモンずかん</h3>
+          <p>日文官方图鉴，按属性与版本筛选，附叫声与动作演示，资料通常更新最快。</p>
+          <span class="ext-card__go">zukan.pokemon.co.jp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="note-box">
+        <b>关于路径：</b>上面三个是站外链接，必须使用完整网址（<code>https://…</code>），
+        这是全站唯一的绝对路径；站内的页面跳转、图片、样式与脚本则一律使用相对路径。
+        所有站外链接都在新标签页打开，不会把读者带离本站。
+      </div>
+    </div>
+  </section>
+
+  <!-- 结尾 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="card cta-card reveal">
+        <div>
+          <p class="kicker">Next</p>
+          <h2 class="section-title" style="margin-bottom:.4rem">蛋孵出来之后呢</h2>
+          <p class="section-desc" style="margin:0">
+            个体值、努力值、性格怎么配合，下一页讲。
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="battle.html">去对战入门</a>
+          <a class="btn btn--ghost" href="types.html">查属性相克</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="images/favicon.svg" alt="" width="28" height="28">
+          宝可梦研究所
+        </div>
+        <p>一个关于宝可梦系列的科普小站：从 1996 年的一颗精灵球，到今天的九个世代。</p>
+        <p>本站为课程作业，属非官方粉丝站点，与任天堂、株式会社宝可梦无隶属关系。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="regions.html">世代与地区</a></li>
+          <li><a href="pokedex.html">图鉴</a></li>
+          <li><a href="types.html">属性相克</a></li>
+          <li><a href="battle.html">对战入门</a></li>
+          <li><a href="breeding.html">孵蛋培育</a></li>
+          <li><a href="about.html">关于本站</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>官方图鉴</h4>
+        <ul class="foot-links">
+          <li><a href="https://www.pokemon.cn/play/pokedex/" target="_blank" rel="noopener noreferrer">官方图鉴（简中）↗</a></li>
+          <li><a href="https://www.pokemon.com/us/pokedex/" target="_blank" rel="noopener noreferrer">Official Pokédex（EN）↗</a></li>
+          <li><a href="https://zukan.pokemon.co.jp/" target="_blank" rel="noopener noreferrer">ポケモンずかん（JP）↗</a></li>
+        </ul>
+        <p style="margin-top:.7rem;font-size:.78rem">以上为站外链接，将在新标签页打开。</p>
+      </div>
+      <div>
+        <h4>作业信息</h4>
+        <p>姓名：胡衍</p>
+        <p>学号：U202615193</p>
+        <p>技术：HTML / CSS / JavaScript</p>
+        <p>托管：GitHub Pages</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 <b>胡衍</b> · 新生实践课网页制作作业</span>
+      <span>全站插图为作者使用 SVG 手绘，文字内容为原创整理</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="原创插画：带光环的精灵球">
+  <defs>
+    <linearGradient id="topHalf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4624F"/>
+      <stop offset="100%" stop-color="#D92C1B"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="240" cy="240" r="200" fill="#FFCB05" opacity="0.12"/>
+  <circle cx="240" cy="240" r="198" fill="none" stroke="#15161F" stroke-width="2" stroke-dasharray="3 12" opacity="0.35"/>
+  <circle cx="240" cy="240" r="166" fill="none" stroke="#15161F" stroke-width="2" opacity="0.18"/>
+
+  <g stroke="#15161F" stroke-width="8" stroke-linejoin="round">
+    <circle cx="240" cy="240" r="132" fill="#FFFFFF"/>
+    <path d="M108 240a132 132 0 0 1 264 0Z" fill="url(#topHalf)"/>
+    <rect x="110" y="230" width="260" height="20" fill="#15161F" stroke="none"/>
+  </g>
+  <circle cx="240" cy="240" r="42" fill="#FFFFFF" stroke="#15161F" stroke-width="8"/>
+  <circle cx="240" cy="240" r="22" fill="#FFCB05" stroke="#15161F" stroke-width="6"/>
+  <path d="M170 168a96 96 0 0 1 70-34" fill="none" stroke="url(#glass)" stroke-width="12" stroke-linecap="round"/>
+
+  <g fill="#15161F">
+    <path d="M392 118l6 16 16 6-16 6-6 16-6-16-16-6 16-6Z"/>
+    <path d="M104 336l5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/>
+  </g>
+  <g fill="#2A56C6">
+    <circle cx="378" cy="316" r="6"/>
+    <circle cx="96" cy="146" r="6"/>
+    <circle cx="352" cy="382" r="4"/>
+  </g>
+</svg>
