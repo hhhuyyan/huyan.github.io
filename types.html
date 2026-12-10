@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>属性相克 | 宝可梦研究所 · PokéLab</title>
+<meta name="description" content="十八种属性的克制关系查询：点选任意属性，立刻看到它对谁效果绝佳、对谁效果不好、对谁完全无效。">
+<meta name="author" content="胡衍">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="images/favicon.svg" alt="" width="32" height="32">
+      <span>宝可梦研究所<small>PokéLab</small></span>
+    </a>
+    <nav class="nav" aria-label="全站导航">
+      <a href="index.html">首页</a>
+      <a href="regions.html">世代与地区</a>
+      <a href="pokedex.html">图鉴</a>
+      <a href="types.html" aria-current="page">属性相克</a>
+      <a href="battle.html">对战入门</a>
+      <a href="breeding.html">孵蛋培育</a>
+      <a href="about.html">关于本站</a>
+      <a class="nav__ext" href="https://www.pokemon.cn/play/pokedex/" target="_blank" rel="noopener noreferrer" title="站外链接：官方宝可梦图鉴，将在新标签页打开">官方图鉴<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Type Chart · 18 Types</p>
+        <h1 class="section-title" style="font-size:clamp(2rem,4.4vw,3.2rem)">谁怕谁，一眼看清</h1>
+        <p class="lead">
+          属性相克是宝可梦对战最底层的规则：一共十八种属性，每种属性攻击其他属性时，
+          伤害会在 2 倍、1 倍、0.5 倍、0 倍之间变化。点左边的属性，右边就会告诉你它的全部关系。
+        </p>
+      </div>
+
+      <div class="type-layout">
+        <div>
+          <div class="type-picker" id="typePicker" role="group" aria-label="选择攻击属性">
+            <!-- 18 个按钮由 js/main.js 生成 -->
+          </div>
+          <noscript>
+            <div class="note-box">
+              当前浏览器禁用了 JavaScript，右侧仍是「火」属性的示例数据。
+              属性列表：一般、火、水、电、草、冰、格斗、毒、地面、飞行、超能力、虫、岩石、幽灵、龙、恶、钢、妖精。
+            </div>
+          </noscript>
+          <div class="note-box" style="margin-top:1.4rem">
+            <b>怎么看：</b>「效果绝佳 ×2」代表这一属性打过去伤害翻倍；
+            「效果不好 ×0.5」代表伤害减半；「没有效果 ×0」代表完全打不动。
+          </div>
+        </div>
+
+        <!-- 默认面板：即使脚本未执行也有内容 -->
+        <div class="type-panel" id="typePanel" aria-live="polite">
+          <div class="type-panel__head">
+            <div class="type-panel__mark" style="background:#F08030">
+              <svg viewBox="0 0 24 24"><use href="#i-fire"></use></svg>
+            </div>
+            <div>
+              <h2 class="type-panel__title">火 属性</h2>
+              <span class="type-panel__en">Fire · Attacking</span>
+            </div>
+          </div>
+          <div class="type-row">
+            <span class="type-row__tag tag-x2">效果绝佳 ×2</span>
+            <div class="type-row__list">
+              <span class="mini-chip" style="background:#6BB33F"><svg viewBox="0 0 24 24"><use href="#i-grass"></use></svg>草</span>
+              <span class="mini-chip" style="background:#7ACBCB"><svg viewBox="0 0 24 24"><use href="#i-ice"></use></svg>冰</span>
+              <span class="mini-chip" style="background:#93A31B"><svg viewBox="0 0 24 24"><use href="#i-bug"></use></svg>虫</span>
+              <span class="mini-chip" style="background:#8E8EA8"><svg viewBox="0 0 24 24"><use href="#i-steel"></use></svg>钢</span>
+            </div>
+          </div>
+          <div class="type-row">
+            <span class="type-row__tag tag-half">效果不好 ×0.5</span>
+            <div class="type-row__list">
+              <span class="mini-chip" style="background:#F08030"><svg viewBox="0 0 24 24"><use href="#i-fire"></use></svg>火</span>
+              <span class="mini-chip" style="background:#6890F0"><svg viewBox="0 0 24 24"><use href="#i-water"></use></svg>水</span>
+              <span class="mini-chip" style="background:#A88F2E"><svg viewBox="0 0 24 24"><use href="#i-rock"></use></svg>岩石</span>
+              <span class="mini-chip" style="background:#6B3FF0"><svg viewBox="0 0 24 24"><use href="#i-dragon"></use></svg>龙</span>
+            </div>
+          </div>
+          <div class="type-row">
+            <span class="type-row__tag tag-zero">没有效果 ×0</span>
+            <div class="type-row__list">
+              <em class="type-row__none">没有完全免疫的属性</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--paper-2);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Rules</p>
+        <h2 class="section-title">三条容易记错的规则</h2>
+        <p class="section-desc">查表是死记，理解这三条之后，很多组合可以自己推出来。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="card__eyebrow">Rule 01</span>
+          <h3>双属性倍率相乘</h3>
+          <p>
+            防守方有两个属性时，倍率是相乘的。2 × 2 = 4 倍（例如火打「草／冰」），
+            2 × 0.5 = 1 倍，而只要有一个属性免疫，整体就是 0 倍。
+          </p>
+        </article>
+        <article class="card reveal">
+          <span class="card__eyebrow">Rule 02</span>
+          <h3>本系加成 1.5 倍</h3>
+          <p>
+            使用与自己属性相同的招式会获得 1.5 倍加成（STAB）。所以双属性宝可梦往往更灵活，
+            但也更容易被某一招打成 4 倍弱点。
+          </p>
+        </article>
+        <article class="card reveal">
+          <span class="card__eyebrow">Rule 03</span>
+          <h3>免疫不只是「没伤害」</h3>
+          <p>
+            0 倍意味着招式完全无效，连附加效果都不会生效。地面打飞行、电打地面、
+            一般与格斗打幽灵，都是经典的无解对位。
+          </p>
+        </article>
+      </div>
+
+      <div class="table-wrap reveal" style="margin-top:2.2rem">
+        <table>
+          <caption style="text-align:left;padding:1rem 1rem .4rem;font-weight:800;font-size:.92rem">
+            几个常见的「四倍弱点」组合（仅列出常见例子）
+          </caption>
+          <thead>
+            <tr>
+              <th>宝可梦组合</th>
+              <th>属性</th>
+              <th>四倍弱点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><b>巨钳螳螂</b></td><td>虫／钢</td><td>火（4 倍）</td></tr>
+            <tr><td><b>班基拉斯</b></td><td>岩石／恶</td><td>格斗（4 倍）</td></tr>
+            <tr><td><b>烈咬陆鲨</b></td><td>龙／地面</td><td>冰（4 倍）</td></tr>
+            <tr><td><b>喷火龙</b></td><td>火／飞行</td><td>岩石（4 倍）</td></tr>
+            <tr><td><b>巨沼怪</b></td><td>水／地面</td><td>草（4 倍）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dex-count" style="margin-top:1rem">
+        注：上表仅作理解示例，具体倍率请以上方查询结果为准。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card cta-card reveal">
+        <div>
+          <p class="kicker">Next</p>
+          <h2 class="section-title" style="margin-bottom:.4rem">相克只是第一步</h2>
+          <p class="section-desc" style="margin:0">
+            真正决定胜负的还有速度、状态异常与队伍搭配，下一页把它们串起来讲。
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="battle.html">进入对战入门</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="images/favicon.svg" alt="" width="28" height="28">
+          宝可梦研究所
+        </div>
+        <p>一个关于宝可梦系列的科普小站：从 1996 年的一颗精灵球，到今天的九个世代。</p>
+        <p>本站为课程作业，属非官方粉丝站点，与任天堂、株式会社宝可梦无隶属关系。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul class="foot-links">
+          <li><a href="index.html">首页</a></li>
+          <li><a href="regions.html">世代与地区</a></li>
+          <li><a href="pokedex.html">图鉴</a></li>
+          <li><a href="types.html">属性相克</a></li>
+          <li><a href="battle.html">对战入门</a></li>
+          <li><a href="breeding.html">孵蛋培育</a></li>
+          <li><a href="about.html">关于本站</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>官方图鉴</h4>
+        <ul class="foot-links">
+          <li><a href="https://www.pokemon.cn/play/pokedex/" target="_blank" rel="noopener noreferrer">官方图鉴（简中）↗</a></li>
+          <li><a href="https://www.pokemon.com/us/pokedex/" target="_blank" rel="noopener noreferrer">Official Pokédex（EN）↗</a></li>
+          <li><a href="https://zukan.pokemon.co.jp/" target="_blank" rel="noopener noreferrer">ポケモンずかん（JP）↗</a></li>
+        </ul>
+        <p style="margin-top:.7rem;font-size:.78rem">以上为站外链接，将在新标签页打开。</p>
+      </div>
+      <div>
+        <h4>作业信息</h4>
+        <p>姓名：胡衍</p>
+        <p>学号：U202615193</p>
+        <p>技术：HTML / CSS / JavaScript</p>
+        <p>托管：GitHub Pages</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 <b>胡衍</b> · 新生实践课网页制作作业</span>
+      <span>全站插图为作者使用 SVG 手绘，文字内容为原创整理</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 原创属性图标集（同一文档内以 <use> 引用） -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-normal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.4"/></g></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c3.2 4 5.6 6.2 5.6 9.8a5.6 5.6 0 0 1-11.2 0c0-3 1.6-5.4 3.1-7.2.6 1.4 1.4 2.3 2.5 2.9C11.4 6.4 11.4 4.6 12 3Z"/></g></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.2c3.4 4.2 5.6 6.8 5.6 9.7a5.6 5.6 0 0 1-11.2 0c0-2.9 2.2-5.5 5.6-9.7Z"/></g></symbol>
+  <symbol id="i-electric" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.4 2.5 6 13.2h4.9L9.9 21.5 18 10.4h-5.1l.5-7.9Z"/></g></symbol>
+  <symbol id="i-grass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.5 20.2c0-8.6 5.6-14 15.5-15 .8 10.6-5.1 16.1-15.5 15Z"/><path d="M7 17.6c2.6-3.5 5.8-5.8 9.5-7.2"/></g></symbol>
+  <symbol id="i-ice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.6v18.8M3.9 7.3l16.2 9.4M20.1 7.3 3.9 16.7"/></g></symbol>
+  <symbol id="i-fighting" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 9.4h12v6.1a4.6 4.6 0 0 1-4.6 4.6h-2.8A4.6 4.6 0 0 1 6 15.5V9.4Z"/><path d="M6 12.8h12M10 9.4v3.4M14 9.4v3.4"/></g></symbol>
+  <symbol id="i-poison" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8.4" cy="5.8" r="2.7"/><circle cx="16.8" cy="10.2" r="2.1"/><circle cx="9.6" cy="16.8" r="3.2"/></g></symbol>
+  <symbol id="i-ground" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8.4h18M4.8 13.9h14.4M7.4 19.4h9.2"/></g></symbol>
+  <symbol id="i-flying" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3.6 9.2 12 4.6l8.4 4.6M3.6 14.4 12 9.8l8.4 4.6M7.8 19.6 12 17.1l4.2 2.5"/></g></symbol>
+  <symbol id="i-psychic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6.4" stroke-dasharray="9 4"/><circle cx="12" cy="12" r="9.6" stroke-dasharray="13 6"/></g></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><ellipse cx="12" cy="13.2" rx="4.2" ry="5.6"/><path d="M12 7.6V3.2M9 8.6 6.2 5.4M15 8.6l2.8-3.2M7.8 12H3.4M16.2 12h4.4M8.6 16.6 5.4 19.8M15.4 16.6l3.2 3.2"/></g></symbol>
+  <symbol id="i-rock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.8 19.2 7.4 17.2 17 12 21.2 6.8 17 3.8 8.2 12 2.8Z"/><path d="M3.8 8.2 12 11.4l7.2-4M12 11.4v9.4"/></g></symbol>
+  <symbol id="i-ghost" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5.2 21V12a6.8 6.8 0 0 1 13.6 0v9l-2.4-1.9-2.2 1.9-2.2-1.9L9.8 21l-2.4-1.9L5.2 21Z"/><circle cx="9.6" cy="11.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.4" cy="11.4" r="1.1" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-dragon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7.6 3 4.2 21M12.4 3 9 21M17.2 3 13.8 21"/></g></symbol>
+  <symbol id="i-dark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M15.8 3.4a8.8 8.8 0 1 0 0 17.2 7.1 7.1 0 0 1 0-17.2Z"/></g><circle cx="18.6" cy="7.4" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-steel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.6 19.8 7v10L12 21.4 4.2 17V7L12 2.6Z"/><circle cx="12" cy="12" r="3.4"/></g></symbol>
+  <symbol id="i-fairy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M11 2.8 12.9 8.6 18.7 10.5 12.9 12.4 11 18.2 9.1 12.4 3.3 10.5 9.1 8.6 11 2.8Z"/><path d="M18.4 15.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7Z"/></g></symbol>
+</svg>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
